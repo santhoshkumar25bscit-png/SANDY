@@ -31,10 +31,20 @@ void main() {
 
     expect(find.text('Quick First Aid & Care Hub'), findsOneWidget);
     expect(find.text('Quick Actions'), findsOneWidget);
+    expect(find.text('Donate Aid'), findsOneWidget);
     expect(find.text('Calculate'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Donate Aid'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Donation Categories'), findsOneWidget);
+    expect(find.text('Fresh Produce & Meals'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();

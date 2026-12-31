@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
+import 'donation_categories_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -131,13 +132,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       label: const Text('First Aid Guide'),
                     ),
                     OutlinedButton.icon(
-                      onPressed: widget.onCalculate,
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const DonationCategoriesScreen(),
+                          ),
+                        );
+                      },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
                         side: const BorderSide(color: Colors.white54),
                       ),
-                      icon: const Icon(Icons.calculate_outlined),
-                      label: const Text('Care Calculator'),
+                      icon: const Icon(Icons.volunteer_activism_outlined),
+                      label: const Text('Donate Aid'),
                     ),
                   ],
                 ),
