@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'new_donation_screen.dart';
+
 class DonationCategory {
   const DonationCategory({
     required this.id,
@@ -169,15 +171,19 @@ class _DonationCategoriesScreenState extends State<DonationCategoriesScreen> {
               ),
               const SizedBox(height: 18),
               FilledButton.icon(
-                onPressed: () {
-                  setState(() => _pledgedIds.add(category.id));
+                onPressed: () async {
                   Navigator.of(context).pop();
-                  ScaffoldMessenger.of(this.context).showSnackBar(
-                    SnackBar(content: Text('Pledged support for ${category.title}.')),
+                  final created = await Navigator.of(this.context).push<bool>(
+                    MaterialPageRoute<bool>(
+                      builder: (_) => NewDonationScreen(initialCategory: category.title),
+                    ),
                   );
+                  if (created == true && mounted) {
+                    setState(() => _pledgedIds.add(category.id));
+                  }
                 },
                 icon: Icon(isPledged ? Icons.check_rounded : Icons.volunteer_activism_rounded),
-                label: Text(isPledged ? 'Pledged (Tap to Confirm Again)' : 'Pledge to This Category'),
+                label: Text(isPledged ? 'Donate Again' : 'Donate to This Category'),
               ),
             ],
           ),
@@ -195,6 +201,15 @@ class _DonationCategoriesScreenState extends State<DonationCategoriesScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Donation Categories')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<bool>(builder: (_) => const NewDonationScreen()),
+          );
+        },
+        icon: const Icon(Icons.add_rounded),
+        label: const Text('New Donation'),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),

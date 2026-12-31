@@ -42,7 +42,16 @@ void main() {
 
     expect(find.text('Donation Categories'), findsOneWidget);
     expect(find.text('Fresh Produce & Meals'), findsOneWidget);
+    expect(find.text('New Donation'), findsOneWidget);
 
+    await tester.tap(find.text('New Donation'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Donate Supplies'), findsOneWidget);
+    expect(find.text('Submit Donation'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
 
