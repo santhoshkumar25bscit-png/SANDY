@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import 'donation_categories_screen.dart';
+import 'expiry_tracker_screen.dart';
 import 'food_donation_management_screen.dart';
 import 'medicine_donation_management_screen.dart';
 
@@ -258,6 +259,57 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     onPressed: widget.onOpenProfile,
                     child: Text(hasEmergencyContact ? 'View' : 'Set Up'),
                   ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.5)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: colors.tertiaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.event_available_rounded,
+                    color: colors.onTertiaryContainer,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Donation Expiry Tracker',
+                        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        'Monitor expired and soon-to-expire medicine & aid stock.',
+                        style: textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ExpiryTrackerScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Open'),
+                ),
               ],
             ),
           ),
