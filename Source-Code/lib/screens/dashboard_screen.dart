@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/auth_service.dart';
 import '../services/expiry_notification_service.dart';
 import 'donation_categories_screen.dart';
+import 'emergency_request_screen.dart';
 import 'expiry_tracker_screen.dart';
 import 'food_donation_management_screen.dart';
 import 'medicine_donation_management_screen.dart';
@@ -185,6 +186,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                       icon: const Icon(Icons.volunteer_activism_outlined),
                       label: const Text('Donate Aid'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const EmergencyRequestScreen(),
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white54),
+                      ),
+                      icon: const Icon(Icons.sos_rounded),
+                      label: const Text('Emergency Request'),
                     ),
                   ],
                 ),

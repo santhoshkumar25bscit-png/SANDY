@@ -99,6 +99,15 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Emergency Request'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Emergency Requests'), findsOneWidget);
+    expect(find.text('Post Request'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
