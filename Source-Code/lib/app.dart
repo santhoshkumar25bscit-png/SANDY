@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/auth_screen.dart';
 import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
+
+enum _AppStage { welcome, auth, home }
 
 class RainWaterApp extends StatefulWidget {
   const RainWaterApp({super.key});
@@ -16,7 +19,7 @@ class RainWaterApp extends StatefulWidget {
 
 class _RainWaterAppState extends State<RainWaterApp> {
   final ThemeMode _themeMode = ThemeMode.system;
-  bool _showWelcome = true;
+  _AppStage _stage = _AppStage.welcome;
   int _selectedIndex = 0;
 
   @override
@@ -28,27 +31,35 @@ class _RainWaterAppState extends State<RainWaterApp> {
       const GuideScreen(),
     ];
 
+    final Widget currentScreen = switch (_stage) {
+      _AppStage.welcome => WelcomeScreen(
+          onGetStarted: () => setState(() => _stage = _AppStage.auth),
+        ),
+      _AppStage.auth => AuthScreen(
+          onAuthenticated: () => setState(() => _stage = _AppStage.home),
+        ),
+      _AppStage.home => Scaffold(
+          body: IndexedStack(index: _selectedIndex, children: destinations),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
+              NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
+              NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
+              NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+            ],
+          ),
+        ),
+    };
+
     return MaterialApp(
       title: 'FreshAid',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: _showWelcome
-          ? WelcomeScreen(onGetStarted: () => setState(() => _showWelcome = false))
-          : Scaffold(
-              body: IndexedStack(index: _selectedIndex, children: destinations),
-              bottomNavigationBar: NavigationBar(
-                selectedIndex: _selectedIndex,
-                onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-                destinations: const [
-                  NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-                  NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-                  NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-                  NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
-                ],
-              ),
-            ),
+      home: currentScreen,
     );
   }
 }
