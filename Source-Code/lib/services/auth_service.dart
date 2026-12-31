@@ -7,6 +7,22 @@ class AuthResult {
   final String? errorMessage;
 }
 
+class UserProfile {
+  const UserProfile({
+    this.name,
+    this.email,
+    this.phone,
+    this.bloodGroup,
+    this.emergencyContact,
+  });
+
+  final String? name;
+  final String? email;
+  final String? phone;
+  final String? bloodGroup;
+  final String? emergencyContact;
+}
+
 class AuthService {
   static const _keySignedIn = 'freshaid_signed_in';
   static const _keyUserName = 'freshaid_user_name';
@@ -129,5 +145,37 @@ class AuthService {
   Future<void> signOut() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keySignedIn, false);
+  }
+
+  Future<UserProfile> getUserProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    return UserProfile(
+      name: prefs.getString(_keyUserName),
+      email: prefs.getString(_keyUserEmail),
+      phone: prefs.getString(_keyUserPhone),
+      bloodGroup: prefs.getString(_keyBloodGroup),
+      emergencyContact: prefs.getString(_keyEmergencyContact),
+    );
+  }
+
+  Future<void> updateUserProfile({
+    required String name,
+    String? phone,
+    String? bloodGroup,
+    String? emergencyContact,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (name.trim().isNotEmpty) {
+      await prefs.setString(_keyUserName, name.trim());
+    }
+    if (phone != null) {
+      await prefs.setString(_keyUserPhone, phone.trim());
+    }
+    if (bloodGroup != null && bloodGroup.trim().isNotEmpty) {
+      await prefs.setString(_keyBloodGroup, bloodGroup.trim());
+    }
+    if (emergencyContact != null) {
+      await prefs.setString(_keyEmergencyContact, emergencyContact.trim());
+    }
   }
 }

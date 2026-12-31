@@ -5,6 +5,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/registration_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
@@ -30,6 +31,12 @@ class _RainWaterAppState extends State<RainWaterApp> {
       const CalculatorScreen(),
       const HistoryScreen(),
       const GuideScreen(),
+      ProfileScreen(
+        onSignOut: () => setState(() {
+          _selectedIndex = 0;
+          _stage = _AppStage.login;
+        }),
+      ),
     ];
 
     final Widget currentScreen = switch (_stage) {
@@ -55,6 +62,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
               NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
               NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
               NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+              NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
             ],
           ),
         ),
