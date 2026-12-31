@@ -6,10 +6,12 @@ class AuthScreen extends StatefulWidget {
   const AuthScreen({
     super.key,
     required this.onAuthenticated,
+    this.onNavigateToRegister,
     this.authService,
   });
 
   final VoidCallback onAuthenticated;
+  final VoidCallback? onNavigateToRegister;
   final AuthService? authService;
 
   @override
@@ -253,7 +255,13 @@ class _AuthScreenState extends State<AuthScreen> {
                           style: textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
                         ),
                         TextButton(
-                          onPressed: _toggleMode,
+                          onPressed: () {
+                            if (!_isSignUp && widget.onNavigateToRegister != null) {
+                              widget.onNavigateToRegister!();
+                            } else {
+                              _toggleMode();
+                            }
+                          },
                           child: Text(_isSignUp ? 'Sign In' : 'Sign Up'),
                         ),
                       ],

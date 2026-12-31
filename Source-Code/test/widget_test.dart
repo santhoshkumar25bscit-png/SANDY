@@ -12,8 +12,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sign in to FreshAid'), findsOneWidget);
-    expect(find.text('Continue as Guest'), findsOneWidget);
+    expect(find.text('Sign Up'), findsOneWidget);
 
+    await tester.tap(find.text('Sign Up'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Create FreshAid Account'), findsOneWidget);
+    expect(find.text('Complete Registration'), findsOneWidget);
+
+    await tester.tap(find.text('Sign In'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Continue as Guest'), findsOneWidget);
     await tester.tap(find.text('Continue as Guest'));
     await tester.pumpAndSettle();
 

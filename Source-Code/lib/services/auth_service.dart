@@ -12,6 +12,9 @@ class AuthService {
   static const _keyUserName = 'freshaid_user_name';
   static const _keyUserEmail = 'freshaid_user_email';
   static const _keyUserPassword = 'freshaid_user_password';
+  static const _keyUserPhone = 'freshaid_user_phone';
+  static const _keyBloodGroup = 'freshaid_blood_group';
+  static const _keyEmergencyContact = 'freshaid_emergency_contact';
 
   Future<bool> isSignedIn() async {
     final prefs = await SharedPreferences.getInstance();
@@ -32,6 +35,9 @@ class AuthService {
     required String name,
     required String email,
     required String password,
+    String? phone,
+    String? bloodGroup,
+    String? emergencyContact,
   }) async {
     final trimmedName = name.trim();
     final trimmedEmail = email.trim().toLowerCase();
@@ -46,6 +52,15 @@ class AuthService {
     await prefs.setString(_keyUserName, trimmedName);
     await prefs.setString(_keyUserEmail, trimmedEmail);
     await prefs.setString(_keyUserPassword, password);
+    if (phone != null && phone.trim().isNotEmpty) {
+      await prefs.setString(_keyUserPhone, phone.trim());
+    }
+    if (bloodGroup != null && bloodGroup.trim().isNotEmpty) {
+      await prefs.setString(_keyBloodGroup, bloodGroup.trim());
+    }
+    if (emergencyContact != null && emergencyContact.trim().isNotEmpty) {
+      await prefs.setString(_keyEmergencyContact, emergencyContact.trim());
+    }
     await prefs.setBool(_keySignedIn, true);
     return const AuthResult(success: true);
   }

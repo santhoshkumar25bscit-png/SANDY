@@ -5,10 +5,11 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/registration_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { welcome, auth, home }
+enum _AppStage { welcome, auth, register, home }
 
 class RainWaterApp extends StatefulWidget {
   const RainWaterApp({super.key});
@@ -37,6 +38,11 @@ class _RainWaterAppState extends State<RainWaterApp> {
         ),
       _AppStage.auth => AuthScreen(
           onAuthenticated: () => setState(() => _stage = _AppStage.home),
+          onNavigateToRegister: () => setState(() => _stage = _AppStage.register),
+        ),
+      _AppStage.register => RegistrationScreen(
+          onRegistered: () => setState(() => _stage = _AppStage.home),
+          onSignInTap: () => setState(() => _stage = _AppStage.auth),
         ),
       _AppStage.home => Scaffold(
           body: IndexedStack(index: _selectedIndex, children: destinations),
