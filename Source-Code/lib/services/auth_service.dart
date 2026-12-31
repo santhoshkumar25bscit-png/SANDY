@@ -15,6 +15,40 @@ class AuthService {
   static const _keyUserPhone = 'freshaid_user_phone';
   static const _keyBloodGroup = 'freshaid_blood_group';
   static const _keyEmergencyContact = 'freshaid_emergency_contact';
+  static const _keyRememberMe = 'freshaid_remember_me';
+
+  Future<bool> getRememberMe() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_keyRememberMe) ?? true;
+  }
+
+  Future<void> setRememberMe(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keyRememberMe, value);
+  }
+
+  Future<AuthResult> resetPassword({
+    required String email,
+    required String newPassword,
+  }) async {
+    final trimmedEmail = email.trim().toLowerCase();
+    if (newPassword.length < 6) {
+      return const AuthResult(
+        success: false,
+        errorMessage: 'New password must be at least 6 characters.',
+      );
+    }
+    final prefs = await SharedPreferences.getInstance();
+    final savedEmail = prefs.getString(_keyUserEmail);
+    if (savedEmail == null || savedEmail != trimmedEmail) {
+      return const AuthResult(
+        success: false,
+        errorMessage: 'No registered account matches that email address.',
+      );
+    }
+    await prefs.setString(_keyUserPassword, newPassword);
+    return const AuthResult(success: true);
+  }
 
   Future<bool> isSignedIn() async {
     final prefs = await SharedPreferences.getInstance();

@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/auth_screen.dart';
 import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/registration_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { welcome, auth, register, home }
+enum _AppStage { welcome, login, register, home }
 
 class RainWaterApp extends StatefulWidget {
   const RainWaterApp({super.key});
@@ -34,15 +34,16 @@ class _RainWaterAppState extends State<RainWaterApp> {
 
     final Widget currentScreen = switch (_stage) {
       _AppStage.welcome => WelcomeScreen(
-          onGetStarted: () => setState(() => _stage = _AppStage.auth),
+          onGetStarted: () => setState(() => _stage = _AppStage.login),
         ),
-      _AppStage.auth => AuthScreen(
-          onAuthenticated: () => setState(() => _stage = _AppStage.home),
-          onNavigateToRegister: () => setState(() => _stage = _AppStage.register),
+      _AppStage.login => LoginScreen(
+          onLoginSuccess: () => setState(() => _stage = _AppStage.home),
+          onRegisterTap: () => setState(() => _stage = _AppStage.register),
+          onGuestTap: () => setState(() => _stage = _AppStage.home),
         ),
       _AppStage.register => RegistrationScreen(
           onRegistered: () => setState(() => _stage = _AppStage.home),
-          onSignInTap: () => setState(() => _stage = _AppStage.auth),
+          onSignInTap: () => setState(() => _stage = _AppStage.login),
         ),
       _AppStage.home => Scaffold(
           body: IndexedStack(index: _selectedIndex, children: destinations),
