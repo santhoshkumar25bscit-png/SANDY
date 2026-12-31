@@ -29,6 +29,8 @@ void main() {
     await tester.tap(find.text('Continue as Guest'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Quick First Aid & Care Hub'), findsOneWidget);
+    expect(find.text('Quick Actions'), findsOneWidget);
     expect(find.text('Calculate'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);

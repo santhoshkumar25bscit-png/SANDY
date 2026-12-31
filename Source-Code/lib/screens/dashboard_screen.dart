@@ -1,44 +1,337 @@
 import 'package:material_ui/material_ui.dart';
 
-class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.onCalculate});
+import '../services/auth_service.dart';
+
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({
+    super.key,
+    required this.onCalculate,
+    this.onOpenGuide,
+    this.onOpenHistory,
+    this.onOpenProfile,
+    this.authService,
+  });
 
   final VoidCallback onCalculate;
+  final VoidCallback? onOpenGuide;
+  final VoidCallback? onOpenHistory;
+  final VoidCallback? onOpenProfile;
+  final AuthService? authService;
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  late final AuthService _authService = widget.authService ?? AuthService();
+  UserProfile _profile = const UserProfile();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final profile = await _authService.getUserProfile();
+    if (!mounted) return;
+    setState(() => _profile = profile);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final textTheme = theme.textTheme;
+    final displayName = (_profile.name != null && _profile.name!.trim().isNotEmpty)
+        ? _profile.name!.trim()
+        : 'FreshAid Member';
+    final hasEmergencyContact =
+        _profile.emergencyContact != null && _profile.emergencyContact!.trim().isNotEmpty;
+
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
         children: [
-          Text('RainWater', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text('Collection planner', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
-          const SizedBox(height: 24),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'FreshAid',
+                      style: textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Welcome, $displayName',
+                      style: textTheme.titleSmall?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton.filledTonal(
+                onPressed: widget.onOpenProfile,
+                icon: const Icon(Icons.person_outline_rounded),
+                tooltip: 'Open Profile',
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [colors.primary, colors.tertiary],
+              ),
               borderRadius: BorderRadius.circular(24),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('READY TO PLAN?', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
+                const Text(
+                  'EMERGENCY READY',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                  ),
+                ),
                 const SizedBox(height: 8),
-                const Text('Estimate your rainwater potential', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
+                const Text(
+                  'Quick First Aid & Care Hub',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Access step-by-step care instructions, calculators, and emergency details in one place.',
+                  style: TextStyle(color: Colors.white70, height: 1.35),
+                ),
                 const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: onCalculate,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: colors.primary),
-                  icon: const Icon(Icons.calculate),
-                  label: const Text('Start calculation'),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: widget.onOpenGuide ?? widget.onCalculate,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: colors.primary,
+                      ),
+                      icon: const Icon(Icons.menu_book_rounded),
+                      label: const Text('First Aid Guide'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: widget.onCalculate,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white54),
+                      ),
+                      icon: const Icon(Icons.calculate_outlined),
+                      label: const Text('Care Calculator'),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
+          const SizedBox(height: 24),
+          Text(
+            'Quick Actions',
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1.35,
+            children: [
+              _QuickActionCard(
+                icon: Icons.medical_services_rounded,
+                title: 'Care Guides',
+                subtitle: 'Step-by-step aid',
+                color: colors.primaryContainer,
+                iconColor: colors.onPrimaryContainer,
+                onTap: widget.onOpenGuide ?? widget.onCalculate,
+              ),
+              _QuickActionCard(
+                icon: Icons.calculate_rounded,
+                title: 'Calculator',
+                subtitle: 'Dosage & hydration',
+                color: colors.secondaryContainer,
+                iconColor: colors.onSecondaryContainer,
+                onTap: widget.onCalculate,
+              ),
+              _QuickActionCard(
+                icon: Icons.history_rounded,
+                title: 'History',
+                subtitle: 'Saved records',
+                color: colors.tertiaryContainer,
+                iconColor: colors.onTertiaryContainer,
+                onTap: widget.onOpenHistory ?? widget.onCalculate,
+              ),
+              _QuickActionCard(
+                icon: Icons.contact_emergency_rounded,
+                title: 'ICE Profile',
+                subtitle: 'Medical & contacts',
+                color: colors.surfaceContainerHighest,
+                iconColor: colors.onSurface,
+                onTap: widget.onOpenProfile ?? widget.onCalculate,
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.5)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: hasEmergencyContact ? colors.primaryContainer : colors.errorContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    hasEmergencyContact ? Icons.verified_user_rounded : Icons.warning_amber_rounded,
+                    color: hasEmergencyContact ? colors.onPrimaryContainer : colors.onErrorContainer,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Emergency Readiness',
+                        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        hasEmergencyContact
+                            ? 'Blood group: ${_profile.bloodGroup ?? 'Set'} • ICE contact ready'
+                            : 'Add your blood group & emergency contact in Profile.',
+                        style: textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+                if (widget.onOpenProfile != null)
+                  TextButton(
+                    onPressed: widget.onOpenProfile,
+                    child: Text(hasEmergencyContact ? 'View' : 'Set Up'),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'Common Care Topics',
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ActionChip(
+                avatar: const Icon(Icons.healing_outlined, size: 18),
+                label: const Text('Cuts & Burns'),
+                onPressed: widget.onOpenGuide ?? widget.onCalculate,
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.favorite_border, size: 18),
+                label: const Text('CPR & Choking'),
+                onPressed: widget.onOpenGuide ?? widget.onCalculate,
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.thermostat_outlined, size: 18),
+                label: const Text('Fever & Hydration'),
+                onPressed: widget.onOpenGuide ?? widget.onCalculate,
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.personal_injury_outlined, size: 18),
+                label: const Text('Sprains & Fractures'),
+                onPressed: widget.onOpenGuide ?? widget.onCalculate,
+              ),
+            ],
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _QuickActionCard extends StatelessWidget {
+  const _QuickActionCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.color,
+    required this.iconColor,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color color;
+  final Color iconColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Material(
+      color: color,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Icon(icon, color: iconColor, size: 26),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: iconColor,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: iconColor.withValues(alpha: 0.8),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
