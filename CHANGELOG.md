@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6a27b77] - 2026-12-31 14:44:30 IST
+
+- **Progression**: `5a6d832` --> `6a5a938` --> `6a27b77`
+- **Old Commit Hash**: `5a6d832`
+- **New Commit Hash**: `6a27b77`
+- **Timestamp (IST)**: `2026-12-31 14:44:30 IST`
+- **Commit Message**: `feat(expiry): add dedicated expired donations screen`
+
+### Progression Summary
+Created `ExpiredDonationsScreen` to isolate and display expired donation batches separately from active stock.
+Added a Quarantine & Safe Disposal banner, individual Remove buttons, and a Clear All action.
+Linked `ExpiryTrackerScreen` to `ExpiredDonationsScreen` via an Expired action button in the app bar.
+Updated `widget_test.dart` to verify navigating to Expired Donations.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 13 requesting expired donations to be displayed separately.
+Commit `6a27b77` isolates expired items into their own dedicated view with disposal actions.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
 ## [5a6d832] - 2026-12-31 14:43:30 IST
 
 - **Progression**: `cf893e8` --> `412885d` --> `5a6d832`
