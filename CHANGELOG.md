@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c797aba] - 2026-12-31 14:33:00 IST
+
+- **Progression**: `ce4b166` --> `0f5af22` --> `c797aba`
+- **Old Commit Hash**: `ce4b166`
+- **New Commit Hash**: `c797aba`
+- **Timestamp (IST)**: `2026-12-31 14:33:00 IST`
+- **Commit Message**: `feat(login): add FreshAid user login page with remember me and password reset`
+
+### Progression Summary
+Created a dedicated `LoginScreen` for FreshAid with email/password validation, password visibility toggle, Remember Me checkbox, and Forgot Password dialog.
+Extended `AuthService` with `getRememberMe`, `setRememberMe`, and local `resetPassword` persistence via `SharedPreferences`.
+Updated `app.dart` to route from `WelcomeScreen` to `LoginScreen` with links to `RegistrationScreen` and guest access.
+Updated `widget_test.dart` to verify `LoginScreen` rendering and navigation.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 4 requesting a user login page.
+Commit `c797aba` directly implements the requested login screen, remember-me preference, and password reset flow.
+All Source-Code files were staged cleanly while local keylogger logs remain untracked.
+
+---
+
 ## [ce4b166] - 2026-12-31 14:31:00 IST
 
 - **Progression**: `19be858` --> `7e9c36f` --> `ce4b166`
