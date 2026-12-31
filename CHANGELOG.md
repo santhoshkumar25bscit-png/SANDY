@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f3b148e] - 2026-12-31 14:37:30 IST
+
+- **Progression**: `b4d7067` --> `0ecd343` --> `f3b148e`
+- **Old Commit Hash**: `b4d7067`
+- **New Commit Hash**: `f3b148e`
+- **Timestamp (IST)**: `2026-12-31 14:37:30 IST`
+- **Commit Message**: `feat(donations): add new donation form and local persistence`
+
+### Progression Summary
+Added `DonationService` and `DonationRecord` to persist submitted donations in `SharedPreferences`.
+Created `NewDonationScreen` with category selection, item name, quantity/unit, pickup address, contact phone, and notes validation.
+Connected `NewDonationScreen` to `DonationCategoriesScreen` via the New Donation FAB and category detail sheet.
+Updated `widget_test.dart` to verify navigating to the New Donation form.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 8 requesting a new donation form.
+Commit `f3b148e` implements the donation submission form, local JSON persistence, and navigation from donation categories.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
 ## [b4d7067] - 2026-12-31 14:36:30 IST
 
 - **Progression**: `4ecaebf` --> `a8fba1c` --> `b4d7067`
