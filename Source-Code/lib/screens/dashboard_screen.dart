@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/auth_service.dart';
 import 'donation_categories_screen.dart';
 import 'food_donation_management_screen.dart';
+import 'medicine_donation_management_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -175,12 +176,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onTap: widget.onOpenGuide ?? widget.onCalculate,
               ),
               _QuickActionCard(
-                icon: Icons.calculate_rounded,
-                title: 'Calculator',
-                subtitle: 'Dosage & hydration',
+                icon: Icons.medication_rounded,
+                title: 'Medicine Aid',
+                subtitle: 'Verify & track',
                 color: colors.secondaryContainer,
                 iconColor: colors.onSecondaryContainer,
-                onTap: widget.onCalculate,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MedicineDonationManagementScreen(),
+                    ),
+                  );
+                },
               ),
               _QuickActionCard(
                 icon: Icons.inventory_rounded,

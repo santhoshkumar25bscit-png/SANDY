@@ -64,6 +64,15 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Medicine Aid'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Medicine Donation Management'), findsOneWidget);
+    expect(find.text('Add Medicine'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
