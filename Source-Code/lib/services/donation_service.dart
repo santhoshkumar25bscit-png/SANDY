@@ -72,10 +72,40 @@ class DonationService {
   Future<void> addDonation(DonationRecord record) async {
     final existing = await getDonations();
     final updated = [record, ...existing];
+    await _saveAll(updated);
+  }
+
+  Future<void> updateDonationStatus(String id, String status) async {
+    final existing = await getDonations();
+    final updated = existing.map((item) {
+      if (item.id != id) return item;
+      return DonationRecord(
+        id: item.id,
+        category: item.category,
+        itemTitle: item.itemTitle,
+        quantity: item.quantity,
+        unit: item.unit,
+        pickupAddress: item.pickupAddress,
+        contactPhone: item.contactPhone,
+        notes: item.notes,
+        status: status,
+        createdAtIso: item.createdAtIso,
+      );
+    }).toList();
+    await _saveAll(updated);
+  }
+
+  Future<void> deleteDonation(String id) async {
+    final existing = await getDonations();
+    final updated = existing.where((item) => item.id != id).toList();
+    await _saveAll(updated);
+  }
+
+  Future<void> _saveAll(List<DonationRecord> records) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _keyDonations,
-      jsonEncode(updated.map((item) => item.toJson()).toList()),
+      jsonEncode(records.map((item) => item.toJson()).toList()),
     );
   }
 }

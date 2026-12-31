@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import 'donation_categories_screen.dart';
+import 'food_donation_management_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -182,12 +183,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onTap: widget.onCalculate,
               ),
               _QuickActionCard(
-                icon: Icons.history_rounded,
-                title: 'History',
-                subtitle: 'Saved records',
+                icon: Icons.inventory_rounded,
+                title: 'Food Donations',
+                subtitle: 'Manage & track',
                 color: colors.tertiaryContainer,
                 iconColor: colors.onTertiaryContainer,
-                onTap: widget.onOpenHistory ?? widget.onCalculate,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const FoodDonationManagementScreen(),
+                    ),
+                  );
+                },
               ),
               _QuickActionCard(
                 icon: Icons.contact_emergency_rounded,

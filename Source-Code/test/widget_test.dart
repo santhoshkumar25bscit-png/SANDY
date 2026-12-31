@@ -55,6 +55,15 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Food Donations'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Food Donation Management'), findsOneWidget);
+    expect(find.text('Add Donation'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
