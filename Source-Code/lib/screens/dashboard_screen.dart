@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
+import '../services/expiry_notification_service.dart';
 import 'donation_categories_screen.dart';
 import 'expiry_tracker_screen.dart';
 import 'food_donation_management_screen.dart';
 import 'medicine_donation_management_screen.dart';
+import 'notifications_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -28,18 +30,27 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   late final AuthService _authService = widget.authService ?? AuthService();
+  final ExpiryNotificationService _notificationService = ExpiryNotificationService();
   UserProfile _profile = const UserProfile();
+  int _alertCount = 0;
 
   @override
   void initState() {
     super.initState();
     _loadProfile();
+    _loadAlertCount();
   }
 
   Future<void> _loadProfile() async {
     final profile = await _authService.getUserProfile();
     if (!mounted) return;
     setState(() => _profile = profile);
+  }
+
+  Future<void> _loadAlertCount() async {
+    final alerts = await _notificationService.getActiveAlerts();
+    if (!mounted) return;
+    setState(() => _alertCount = alerts.length);
   }
 
   @override
@@ -76,10 +87,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
               ),
-              IconButton.filledTonal(
-                onPressed: widget.onOpenProfile,
-                icon: const Icon(Icons.person_outline_rounded),
-                tooltip: 'Open Profile',
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const NotificationsScreen(),
+                        ),
+                      );
+                      await _loadAlertCount();
+                    },
+                    tooltip: 'Expiry Alerts',
+                    icon: Badge.count(
+                      count: _alertCount,
+                      isLabelVisible: _alertCount > 0,
+                      child: Icon(
+                        _alertCount > 0
+                            ? Icons.notifications_active_outlined
+                            : Icons.notifications_outlined,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    onPressed: widget.onOpenProfile,
+                    icon: const Icon(Icons.person_outline_rounded),
+                    tooltip: 'Open Profile',
+                  ),
+                ],
               ),
             ],
           ),

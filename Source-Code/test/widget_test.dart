@@ -82,6 +82,14 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byTooltip('Expiry Alerts'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Expiry Alerts'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
