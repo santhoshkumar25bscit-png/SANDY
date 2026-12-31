@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5a6d832] - 2026-12-31 14:43:30 IST
+
+- **Progression**: `cf893e8` --> `412885d` --> `5a6d832`
+- **Old Commit Hash**: `cf893e8`
+- **New Commit Hash**: `5a6d832`
+- **Timestamp (IST)**: `2026-12-31 14:43:30 IST`
+- **Commit Message**: `feat(notifications): add expiring donation alerts and notification badge`
+
+### Progression Summary
+Added `ExpiryNotificationService` to detect expired and soon-to-expire donations and persist dismissed alert IDs in `SharedPreferences`.
+Created `NotificationsScreen` displaying active expiry alerts with View Tracker and Dismiss/Clear All actions.
+Added a notification bell button with a live alert count `Badge` to the `DashboardScreen` header.
+Updated `widget_test.dart` to verify navigating to the Expiry Alerts screen.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 12 requesting notifications for expiring donations.
+Commit `5a6d832` delivers local expiry alert detection, notification list UI, and dashboard badge integration.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
 ## [cf893e8] - 2026-12-31 14:42:00 IST
 
 - **Progression**: `2012c02` --> `195b08e` --> `cf893e8`
