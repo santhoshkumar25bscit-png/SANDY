@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cf893e8] - 2026-12-31 14:42:00 IST
+
+- **Progression**: `2012c02` --> `195b08e` --> `cf893e8`
+- **Old Commit Hash**: `2012c02`
+- **New Commit Hash**: `cf893e8`
+- **Timestamp (IST)**: `2026-12-31 14:42:00 IST`
+- **Commit Message**: `feat(expiry): add donation expiry data tracker screen`
+
+### Progression Summary
+Created `ExpiryTrackerScreen` to parse and classify donation expiry dates into Expired, Expiring Soon, and Safe buckets.
+Added summary counters, expiry filter chips, item removal, and a quick Track New Item Expiry dialog.
+Added a Donation Expiry Tracker card on `DashboardScreen` linking directly to `ExpiryTrackerScreen`.
+Updated `widget_test.dart` to verify navigating to the Donation Expiry Tracker.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 11 requesting a donation expiry data tracker.
+Commit `cf893e8` implements expiry classification, filtering, quick item tracking, and dashboard integration.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
 ## [2012c02] - 2026-12-31 14:40:30 IST
 
 - **Progression**: `da95210` --> `c978148` --> `2012c02`
