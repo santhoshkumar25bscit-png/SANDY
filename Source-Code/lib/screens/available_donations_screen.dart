@@ -24,10 +24,12 @@ class AvailableDonationItem {
 class AvailableDonationsScreen extends StatefulWidget {
   const AvailableDonationsScreen({
     super.key,
+    this.initialQuery = '',
     this.donationService,
     this.medicineService,
   });
 
+  final String initialQuery;
   final DonationService? donationService;
   final MedicineDonationService? medicineService;
 
@@ -70,16 +72,24 @@ class _AvailableDonationsScreenState extends State<AvailableDonationsScreen> {
   late final MedicineDonationService _medicineService =
       widget.medicineService ?? MedicineDonationService();
 
+  late final TextEditingController _searchController =
+      TextEditingController(text: widget.initialQuery);
   List<AvailableDonationItem> _items = const [];
   final Set<String> _claimedIds = <String>{};
   String _selectedFilter = 'All';
-  String _searchQuery = '';
+  late String _searchQuery = widget.initialQuery;
   bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
     _loadAvailable();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadAvailable() async {
@@ -155,10 +165,20 @@ class _AvailableDonationsScreenState extends State<AvailableDonationsScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
                 children: [
                   TextField(
+                    controller: _searchController,
                     onChanged: (value) => setState(() => _searchQuery = value),
                     decoration: InputDecoration(
                       hintText: 'Search available items or hubs...',
                       prefixIcon: const Icon(Icons.search),
+                      suffixIcon: _searchQuery.isNotEmpty
+                          ? IconButton(
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() => _searchQuery = '');
+                              },
+                              icon: const Icon(Icons.clear),
+                            )
+                          : null,
                       filled: true,
                       fillColor: colors.surfaceContainerLow,
                       border: OutlineInputBorder(

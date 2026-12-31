@@ -30,6 +30,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Quick First Aid & Care Hub'), findsOneWidget);
+    expect(find.byTooltip('Search Donations'), findsOneWidget);
     expect(find.text('Quick Actions'), findsOneWidget);
     expect(find.text('Donate Aid'), findsOneWidget);
     expect(find.text('Calculate'), findsOneWidget);

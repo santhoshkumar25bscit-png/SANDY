@@ -16,14 +16,22 @@ class _FoodDonationManagementScreenState extends State<FoodDonationManagementScr
   static const _statusFilters = ['All', 'Scheduled', 'Picked Up', 'Delivered'];
 
   late final DonationService _donationService = widget.donationService ?? DonationService();
+  final _searchController = TextEditingController();
   List<DonationRecord> _donations = const [];
   String _selectedStatus = 'All';
+  String _searchQuery = '';
   bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
     _loadDonations();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadDonations() async {
@@ -36,8 +44,15 @@ class _FoodDonationManagementScreenState extends State<FoodDonationManagementScr
   }
 
   List<DonationRecord> get _filteredDonations {
-    if (_selectedStatus == 'All') return _donations;
-    return _donations.where((d) => d.status == _selectedStatus).toList();
+    final query = _searchQuery.trim().toLowerCase();
+    return _donations.where((d) {
+      final matchesStatus = _selectedStatus == 'All' || d.status == _selectedStatus;
+      final matchesQuery = query.isEmpty ||
+          d.itemTitle.toLowerCase().contains(query) ||
+          d.category.toLowerCase().contains(query) ||
+          d.pickupAddress.toLowerCase().contains(query);
+      return matchesStatus && matchesQuery;
+    }).toList();
   }
 
   String _nextStatus(String current) {
@@ -132,6 +147,30 @@ class _FoodDonationManagementScreenState extends State<FoodDonationManagementScr
                     ],
                   ),
                   const SizedBox(height: 16),
+                  TextField(
+                    controller: _searchController,
+                    onChanged: (value) => setState(() => _searchQuery = value),
+                    decoration: InputDecoration(
+                      hintText: 'Search food donations...',
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon: _searchQuery.isNotEmpty
+                          ? IconButton(
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() => _searchQuery = '');
+                              },
+                              icon: const Icon(Icons.clear),
+                            )
+                          : null,
+                      filled: true,
+                      fillColor: colors.surfaceContainerLow,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   SizedBox(
                     height: 40,
                     child: ListView.separated(

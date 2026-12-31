@@ -33,8 +33,15 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   late final AuthService _authService = widget.authService ?? AuthService();
   final ExpiryNotificationService _notificationService = ExpiryNotificationService();
+  final _dashboardSearchController = TextEditingController();
   UserProfile _profile = const UserProfile();
   int _alertCount = 0;
+
+  @override
+  void dispose() {
+    _dashboardSearchController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -122,7 +129,42 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _dashboardSearchController,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (query) {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => AvailableDonationsScreen(initialQuery: query.trim()),
+                ),
+              );
+            },
+            decoration: InputDecoration(
+              hintText: 'Search donations, supplies, or hubs...',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: IconButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AvailableDonationsScreen(
+                        initialQuery: _dashboardSearchController.text.trim(),
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.arrow_forward_rounded),
+                tooltip: 'Search Donations',
+              ),
+              filled: true,
+              fillColor: colors.surfaceContainerLow,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
