@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e3a0cff] - 2026-12-31 14:47:00 IST
+
+- **Progression**: `c5bbe37` --> `afca36d` --> `e3a0cff`
+- **Old Commit Hash**: `c5bbe37`
+- **New Commit Hash**: `e3a0cff`
+- **Timestamp (IST)**: `2026-12-31 14:47:00 IST`
+- **Commit Message**: `feat(donations): add available donations list with search, filters, and claim`
+
+### Progression Summary
+Created `AvailableDonationsScreen` combining active food and medicine donations with FreshAid hub stock.
+Added search input, category filter chips (All, Food & Water, Medicine & Kits), and Request / Claim actions.
+Wired the Available Aid quick-action card on `DashboardScreen` to open `AvailableDonationsScreen`.
+Updated `widget_test.dart` to verify navigating to Available Donations.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 15 requesting a list of available donations.
+Commit `e3a0cff` implements the unified available donations list, search/filtering, and claim workflow.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
 ## [c5bbe37] - 2026-12-31 14:46:00 IST
 
 - **Progression**: `6a27b77` --> `b7e8617` --> `c5bbe37`
