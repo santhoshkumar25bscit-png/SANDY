@@ -4,6 +4,90 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2012c02] - 2026-12-31 14:40:30 IST
+
+- **Progression**: `da95210` --> `c978148` --> `2012c02`
+- **Old Commit Hash**: `da95210`
+- **New Commit Hash**: `2012c02`
+- **Timestamp (IST)**: `2026-12-31 14:40:30 IST`
+- **Commit Message**: `feat(medicine): add medicine donation management page with expiry tracking`
+
+### Progression Summary
+Added `MedicineDonationService` and `MedicineDonationRecord` to store medicine donations with dosage form, expiry date, and storage type in `SharedPreferences`.
+Created `MedicineDonationManagementScreen` with Pending/Verified/Dispatched summary counters, status filter chips, and an Add Medicine bottom sheet.
+Connected the Medicine Aid quick-action card on `DashboardScreen` to `MedicineDonationManagementScreen`.
+Updated `widget_test.dart` to verify navigating to Medicine Donation Management.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 10 requesting a medicine donation management page.
+Commit `2012c02` delivers medicine-specific expiry/storage tracking, verification status progression, and dashboard integration.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
+## [da95210] - 2026-12-31 14:38:30 IST
+
+- **Progression**: `f3b148e` --> `4c9192e` --> `da95210`
+- **Old Commit Hash**: `f3b148e`
+- **New Commit Hash**: `da95210`
+- **Timestamp (IST)**: `2026-12-31 14:38:30 IST`
+- **Commit Message**: `feat(donations): add food donation management page with status tracking`
+
+### Progression Summary
+Created `FoodDonationManagementScreen` with summary counters, status filter chips, and donation management cards.
+Extended `DonationService` with `updateDonationStatus` and `deleteDonation` to manage stored donation records.
+Connected the Food Donations quick-action card on `DashboardScreen` to `FoodDonationManagementScreen`.
+Updated `widget_test.dart` to verify navigating to Food Donation Management.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 9 requesting a food donation management page.
+Commit `da95210` adds full local status tracking, removal, and creation triggers for food donations.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
+## [f3b148e] - 2026-12-31 14:37:30 IST
+
+- **Progression**: `b4d7067` --> `0ecd343` --> `f3b148e`
+- **Old Commit Hash**: `b4d7067`
+- **New Commit Hash**: `f3b148e`
+- **Timestamp (IST)**: `2026-12-31 14:37:30 IST`
+- **Commit Message**: `feat(donations): add new donation form and local persistence`
+
+### Progression Summary
+Added `DonationService` and `DonationRecord` to persist submitted donations in `SharedPreferences`.
+Created `NewDonationScreen` with category selection, item name, quantity/unit, pickup address, contact phone, and notes validation.
+Connected `NewDonationScreen` to `DonationCategoriesScreen` via the New Donation FAB and category detail sheet.
+Updated `widget_test.dart` to verify navigating to the New Donation form.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 8 requesting a new donation form.
+Commit `f3b148e` implements the donation submission form, local JSON persistence, and navigation from donation categories.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
+## [b4d7067] - 2026-12-31 14:36:30 IST
+
+- **Progression**: `4ecaebf` --> `a8fba1c` --> `b4d7067`
+- **Old Commit Hash**: `4ecaebf`
+- **New Commit Hash**: `b4d7067`
+- **Timestamp (IST)**: `2026-12-31 14:36:30 IST`
+- **Commit Message**: `feat(donations): add FreshAid donation categories page with filtering and pledge sheet`
+
+### Progression Summary
+Created `DonationCategoriesScreen` with search, category/urgency filter chips, and six FreshAid donation categories.
+Added an interactive bottom sheet showing accepted items and a Pledge to This Category action with confirmation state.
+Linked the Donate Aid button on `DashboardScreen` to open `DonationCategoriesScreen`.
+Updated `widget_test.dart` to verify navigating from the dashboard to Donation Categories.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` reflects Prompt 7 requesting a donation category page.
+Commit `b4d7067` delivers the donation categories UI, search/filter controls, and dashboard integration.
+Local keylogger logs remain untracked while Source-Code changes are cleanly committed.
+
+---
+
 ## [da95210] - 2026-12-31 14:38:30 IST
 
 - **Progression**: `f3b148e` --> `4c9192e` --> `da95210`
