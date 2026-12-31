@@ -108,6 +108,15 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Available Aid'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Available Donations'), findsOneWidget);
+    expect(find.text('Fresh Vegetable & Grain Packs'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 

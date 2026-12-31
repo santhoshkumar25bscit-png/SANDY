@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import '../services/expiry_notification_service.dart';
+import 'available_donations_screen.dart';
 import 'donation_categories_screen.dart';
 import 'emergency_request_screen.dart';
 import 'expiry_tracker_screen.dart';
@@ -223,11 +224,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               _QuickActionCard(
                 icon: Icons.medical_services_rounded,
-                title: 'Care Guides',
-                subtitle: 'Step-by-step aid',
+                title: 'Available Aid',
+                subtitle: 'Browse & claim',
                 color: colors.primaryContainer,
                 iconColor: colors.onPrimaryContainer,
-                onTap: widget.onOpenGuide ?? widget.onCalculate,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AvailableDonationsScreen(),
+                    ),
+                  );
+                },
               ),
               _QuickActionCard(
                 icon: Icons.medication_rounded,
