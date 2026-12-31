@@ -78,6 +78,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Track Item'), findsOneWidget);
+    expect(find.text('Expired'), findsWidgets);
+
+    await tester.tap(find.text('Expired').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Expired Donations'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.pageBack();
     await tester.pumpAndSettle();

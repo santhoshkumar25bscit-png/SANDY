@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/medicine_donation_service.dart';
+import 'expired_donations_screen.dart';
 
 enum ExpiryStatus { expired, expiringSoon, safe }
 
@@ -196,7 +197,23 @@ class _ExpiryTrackerScreenState extends State<ExpiryTrackerScreen> {
     final visible = _filteredItems;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Donation Expiry Tracker')),
+      appBar: AppBar(
+        title: const Text('Donation Expiry Tracker'),
+        actions: [
+          TextButton.icon(
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ExpiredDonationsScreen(medicineService: _service),
+                ),
+              );
+              await _loadItems();
+            },
+            icon: const Icon(Icons.report_problem_outlined, size: 18),
+            label: const Text('Expired'),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openQuickAddDialog,
         icon: const Icon(Icons.event_available_rounded),
