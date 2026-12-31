@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ce4b166] - 2026-12-31 14:31:00 IST
+
+- **Progression**: `19be858` --> `7e9c36f` --> `ce4b166`
+- **Old Commit Hash**: `19be858`
+- **New Commit Hash**: `ce4b166`
+- **Timestamp (IST)**: `2026-12-31 14:31:00 IST`
+- **Commit Message**: `feat(register): add FreshAid user registration page and profile fields`
+
+### Progression Summary
+Created a dedicated `RegistrationScreen` for FreshAid with full name, email, phone, blood group, emergency contact, password confirmation, and terms acceptance.
+Extended `AuthService` to persist optional phone, blood group, and emergency contact details in `SharedPreferences`.
+Wired `AuthScreen` and `app.dart` so tapping Sign Up opens `RegistrationScreen` and completing registration navigates into the app.
+Updated `widget_test.dart` to cover navigation between `AuthScreen` and `RegistrationScreen`.
+
+### Keylogger Report
+The latest Windows keylogger session in `setup/keylogger/Windows/logs/` corresponds to Prompt 3 requesting a user registration page.
+The staged changes in commit `ce4b166` directly implement the requested registration UI, validation, and profile persistence.
+Local keylogger logs remain untracked while all Source-Code updates are cleanly committed.
+
+---
+
 ## [19be858] - 2026-12-31 13:17:30 IST
 
 - **Progression**: `55f79bf` --> `08889c5` --> `19be858`
